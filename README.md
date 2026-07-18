@@ -25,6 +25,10 @@ module nghiệp vụ chính:
 - Bootstrap 5, django-crispy-forms
 - Pillow (xử lý ảnh sản phẩm)
 
+> Lưu ý: SQLite không phải cài đặt riêng, nó đã có sẵn trong Python (module `sqlite3` chuẩn). Chỉ cần cài
+> Python và các gói trong `requirements.txt` là chạy được, không cần cài MySQL/PostgreSQL hay bất kỳ server
+> cơ sở dữ liệu nào khác.
+
 ## Cấu trúc thư mục
 
 ```
@@ -52,8 +56,8 @@ pip install -r requirements.txt
 cp .env.example .env            # tùy chỉnh SECRET_KEY nếu cần
 
 python manage.py migrate
-python manage.py createsuperuser
-python manage.py seed_demo_data # tạo danh mục/sản phẩm/PT vận chuyển/thanh toán mẫu
+python manage.py seed_demo_data     # tạo danh mục/sản phẩm/PT vận chuyển/thanh toán mẫu
+python manage.py seed_demo_accounts # tạo sẵn tài khoản admin + khách hàng mẫu
 
 python manage.py runserver
 ```
@@ -64,10 +68,18 @@ Truy cập:
 - Trang quản trị Django: http://127.0.0.1:8000/admin/
 - Trang quản lý danh mục/sản phẩm (tài khoản staff): http://127.0.0.1:8000/manage/categories/
 
-## Tài khoản quản trị
+## Tài khoản mẫu
 
-Sau khi chạy `createsuperuser`, đăng nhập bằng tài khoản đó tại `/accounts/login/` rồi vào mục **Quản trị** trên
-thanh điều hướng để quản lý danh mục và sản phẩm bằng giao diện riêng (không dùng Django Admin).
+Lệnh `seed_demo_accounts` tạo sẵn hai tài khoản để đăng nhập thử ngay (đổi mật khẩu nếu deploy thật):
+
+| Vai trò | Username | Mật khẩu |
+| --- | --- | --- |
+| Quản trị viên | `admin` | `Admin@123456` |
+| Khách hàng | `khachhang` | `Khachhang@123` |
+
+Đăng nhập bằng `admin` tại `/accounts/login/` rồi vào mục **Quản trị** trên thanh điều hướng để quản lý danh
+mục/sản phẩm bằng giao diện riêng của project (không dùng Django Admin). Muốn tạo thêm superuser khác thì dùng
+`python manage.py createsuperuser`.
 
 ## Ghi chú
 
