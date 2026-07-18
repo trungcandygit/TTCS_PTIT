@@ -139,6 +139,75 @@ source venv/bin/activate
 python manage.py runserver
 ```
 
+## Hướng dẫn cài đặt trên Windows (từ đầu)
+
+Dành cho máy Windows chưa từng cài Python/Git. Mở **PowerShell** (bấm Start, gõ "PowerShell", mở lên) rồi gõ
+**từng lệnh một, Enter, đợi xong rồi mới gõ lệnh tiếp theo**.
+
+**Bước 0 — Cài Python và Git (nếu chưa có):**
+
+- Tải Python tại https://www.python.org/downloads/ → khi cài **nhớ tick vào ô "Add python.exe to PATH"** ở màn
+  hình đầu tiên rồi mới bấm Install Now.
+- Tải Git for Windows tại https://git-scm.com/download/win → cài theo mặc định (bấm Next liên tục).
+
+Sau khi cài xong cả hai, **đóng PowerShell cũ và mở PowerShell mới** (để PATH được nạp lại), rồi kiểm tra:
+
+```
+python --version
+git --version
+```
+
+Cả hai phải in ra số phiên bản thì mới qua bước tiếp theo.
+
+**Bước 1 — Clone repo và vào đúng branch:**
+
+```
+cd Desktop
+git clone https://github.com/trungcandygit/TTCS_PTIT.git
+cd TTCS_PTIT
+git checkout claude/django-ecommerce-website-ymx6a1
+```
+
+**Bước 2 — Tạo virtual environment và cài thư viện:**
+
+```
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+Sau `venv\Scripts\activate`, đầu dòng lệnh phải hiện `(venv)` phía trước thì mới đúng. Nếu PowerShell báo lỗi
+đỏ kiểu "không thể chạy script vì đã tắt Execution Policy", chạy lệnh sau rồi thử activate lại:
+
+```
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+```
+
+**Bước 3 — Tạo file cấu hình và khởi tạo database:**
+
+```
+copy .env.example .env
+python manage.py migrate
+python manage.py seed_demo_data
+python manage.py seed_demo_accounts
+```
+
+**Bước 4 — Chạy server:**
+
+```
+python manage.py runserver
+```
+
+Mở trình duyệt vào **http://127.0.0.1:8000/**. Dừng server bằng `Ctrl+C`.
+
+Lần sau mở lại project, không cần làm lại từ đầu — chỉ cần:
+
+```
+cd Desktop\TTCS_PTIT
+venv\Scripts\activate
+python manage.py runserver
+```
+
 ## Tài khoản mẫu
 
 Lệnh `seed_demo_accounts` tạo sẵn hai tài khoản để đăng nhập thử ngay (đổi mật khẩu nếu deploy thật):
