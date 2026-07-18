@@ -24,6 +24,8 @@ def cart_add(request, product_id):
 
         cart.add(product=product, quantity=quantity)
         messages.success(request, f"Đã thêm \"{product.name}\" vào giỏ hàng.")
+    else:
+        messages.error(request, "Số lượng không hợp lệ.")
 
     return redirect("cart:cart_detail")
 
