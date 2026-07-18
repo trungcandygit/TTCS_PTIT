@@ -1,0 +1,5 @@
+Django==5.0.6
+Pillow==12.3.0
+django-crispy-forms==2.5
+crispy-bootstrap5==2026.3
+python-decouple==3.8

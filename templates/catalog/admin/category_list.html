@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Quản lý danh mục sản phẩm{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-3">
+        {% include "catalog/admin/_sidebar.html" %}
+    </div>
+    <div class="col-lg-9">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h4>Quản lý danh mục sản phẩm</h4>
+            <a href="{% url 'catalog:category_add' %}" class="btn btn-danger">+ Thêm danh mục</a>
+        </div>
+        <table class="table table-bordered bg-white align-middle">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Tên danh mục</th>
+                    <th>Số sản phẩm</th>
+                    <th>Ngày tạo</th>
+                    <th>Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for category in categories %}
+                <tr>
+                    <td>{{ category.id }}</td>
+                    <td>{{ category.name }}</td>
+                    <td>{{ category.products.count }}</td>
+                    <td>{{ category.created_at|date:"d-m-Y" }}</td>
+                    <td>
+                        <a href="{% url 'catalog:category_edit' category.pk %}" class="btn btn-sm btn-outline-primary">Sửa</a>
+                        <a href="{% url 'catalog:category_delete' category.pk %}" class="btn btn-sm btn-outline-danger">Xóa</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="5" class="text-center text-muted">Chưa có danh mục nào.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

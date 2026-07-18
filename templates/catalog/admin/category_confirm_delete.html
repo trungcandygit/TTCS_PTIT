@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Xóa danh mục{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-3">
+        {% include "catalog/admin/_sidebar.html" %}
+    </div>
+    <div class="col-lg-6">
+        <h4 class="mb-3">Xóa danh mục</h4>
+        <div class="card">
+            <div class="card-body">
+                {% if error %}
+                <div class="alert alert-danger">{{ error }}</div>
+                {% endif %}
+                <p>Bạn có chắc chắn muốn xóa danh mục <strong>{{ object.name }}</strong> không?</p>
+                <form method="post">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger">Xác nhận xóa</button>
+                    <a href="{% url 'catalog:category_list' %}" class="btn btn-outline-secondary">Hủy</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

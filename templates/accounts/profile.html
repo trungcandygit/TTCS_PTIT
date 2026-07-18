@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% load shop_extras %}
+{% load crispy_forms_tags %}
+
+{% block title %}Tài khoản của tôi{% endblock %}
+
+{% block content %}
+<h4 class="mb-3">Tài khoản của tôi</h4>
+<div class="row">
+    <div class="col-lg-6">
+        <div class="card mb-4">
+            <div class="card-body">
+                <h5 class="card-title">Thông tin cá nhân</h5>
+                <form method="post">
+                    {% csrf_token %}
+                    {{ form|crispy }}
+                    <button type="submit" class="btn btn-danger">Lưu thay đổi</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Đơn hàng gần đây</h5>
+                {% if orders %}
+                <ul class="list-group list-group-flush">
+                    {% for order in orders %}
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>#{{ order.order_code }}</span>
+                        <span>{{ order.get_status_display }}</span>
+                        <span>{{ order.total_amount|vnd }}đ</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+                <a href="{% url 'orders:order_history' %}" class="d-block mt-3">Xem toàn bộ lịch sử &rarr;</a>
+                {% else %}
+                <p class="text-muted">Bạn chưa có đơn hàng nào.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

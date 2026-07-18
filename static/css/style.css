@@ -1,0 +1,74 @@
+body {
+    background-color: #f7f7fb;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.product-card {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    height: 100%;
+}
+
+.product-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+.product-card img {
+    height: 200px;
+    object-fit: cover;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    background-color: #eee;
+}
+
+.product-price {
+    color: #d70018;
+    font-weight: 700;
+}
+
+.hero-banner {
+    background: linear-gradient(120deg, #d70018, #ff6a00);
+    color: #fff;
+    border-radius: 12px;
+    padding: 2.5rem;
+    margin-bottom: 2rem;
+}
+
+.checkout-steps {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.checkout-steps .step {
+    flex: 1;
+    text-align: center;
+    padding: 0.5rem;
+    border-radius: 6px;
+    background: #eee;
+    font-size: 0.9rem;
+}
+
+.checkout-steps .step.active {
+    background: #d70018;
+    color: #fff;
+    font-weight: 600;
+}
+
+.order-status-badge {
+    font-size: 0.85rem;
+}
+
+footer {
+    background-color: #212529;
+    color: #ccc;
+    padding: 2rem 0;
+    margin-top: 3rem;
+}

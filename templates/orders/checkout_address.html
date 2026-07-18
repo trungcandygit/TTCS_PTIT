@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+
+{% block title %}Thông tin giao hàng{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        {% include "orders/_checkout_steps.html" with step=1 %}
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">
+                    {% if user.is_authenticated %}
+                    Thông tin giao hàng
+                    {% else %}
+                    Thông tin giao hàng (khách vãng lai)
+                    {% endif %}
+                </h5>
+                <form method="post">
+                    {% csrf_token %}
+                    {{ form|crispy }}
+                    <button type="submit" class="btn btn-danger">Tiếp tục</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

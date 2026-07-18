@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% load shop_extras %}
+
+{% block title %}Giỏ hàng của bạn{% endblock %}
+
+{% block content %}
+<h4 class="mb-3">Giỏ hàng của bạn ({{ cart|length }} sản phẩm)</h4>
+
+{% if cart|length == 0 %}
+<div class="alert alert-info">Giỏ hàng của bạn đang trống. <a href="{% url 'catalog:home' %}">Tiếp tục mua sắm</a></div>
+{% else %}
+<div class="row">
+    <div class="col-lg-8">
+        <table class="table bg-white align-middle">
+            <thead>
+                <tr>
+                    <th>Sản phẩm</th>
+                    <th>Đơn giá</th>
+                    <th>Số lượng</th>
+                    <th>Thành tiền</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in cart %}
+                <tr>
+                    <td>
+                        <div class="d-flex align-items-center gap-2">
+                            {% if item.product.image %}
+                            <img src="{{ item.product.image.url }}" width="48" height="48" style="object-fit:cover;">
+                            {% endif %}
+                            <a href="{{ item.product.get_absolute_url }}" class="text-decoration-none">{{ item.product.name }}</a>
+                        </div>
+                    </td>
+                    <td>{{ item.price|vnd }}đ</td>
+                    <td style="width: 140px;">
+                        <form method="post" action="{% url 'cart:cart_update' item.product.id %}" class="d-flex align-items-center gap-1">
+                            {% csrf_token %}
+                            <input type="number" name="quantity" value="{{ item.quantity }}" min="0" max="{{ item.product.stock }}" class="form-control form-control-sm" style="width: 70px;">
+                            <button type="submit" class="btn btn-sm btn-outline-secondary">Cập nhật</button>
+                        </form>
+                    </td>
+                    <td>{{ item.subtotal|vnd }}đ</td>
+                    <td>
+                        <form method="post" action="{% url 'cart:cart_remove' item.product.id %}">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Xóa</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <a href="{% url 'catalog:home' %}">&larr; Tiếp tục mua sắm</a>
+    </div>
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Tóm tắt đơn hàng</h5>
+                <div class="d-flex justify-content-between">
+                    <span>Tạm tính</span>
+                    <span>{{ cart.get_total_price|vnd }}đ</span>
+                </div>
+                <hr>
+                <div class="d-flex justify-content-between fw-bold">
+                    <span>Tổng cộng</span>
+                    <span>{{ cart.get_total_price|vnd }}đ</span>
+                </div>
+                <a href="{% url 'orders:checkout_address' %}" class="btn btn-danger w-100 mt-3">Tiến hành thanh toán</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

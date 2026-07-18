@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% load shop_extras %}
+{% load crispy_forms_tags %}
+
+{% block title %}Tra cứu đơn hàng{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <h4 class="mb-3">Tra cứu đơn hàng</h4>
+        <div class="card mb-4">
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    {{ form|crispy }}
+                    <button type="submit" class="btn btn-danger">Tra cứu</button>
+                </form>
+            </div>
+        </div>
+
+        {% if order %}
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Đơn hàng #{{ order.order_code }}</h5>
+                <p><strong>Trạng thái:</strong> {{ order.get_status_display }}</p>
+                <p><strong>Tổng tiền:</strong> {{ order.total_amount|vnd }}đ</p>
+                <p><strong>Người nhận:</strong> {{ order.shipping_address.full_name }} - {{ order.shipping_address.phone }}</p>
+                <p class="mb-3"><strong>Địa chỉ:</strong> {{ order.shipping_address.address }}</p>
+                <table class="table">
+                    <tbody>
+                        {% for item in order.items.all %}
+                        <tr>
+                            <td>{{ item.product_name }} &times;{{ item.quantity }}</td>
+                            <td class="text-end">{{ item.get_subtotal|vnd }}đ</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        {% elif searched %}
+        <div class="alert alert-warning">Không tìm thấy đơn hàng, vui lòng kiểm tra lại thông tin.</div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

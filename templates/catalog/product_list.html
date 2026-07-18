@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}{{ category.name }} - PTIT Shop{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-3 mb-4">
+        <div class="list-group">
+            <span class="list-group-item list-group-item-secondary fw-bold">Danh mục sản phẩm</span>
+            {% for cat in categories %}
+            <a href="{{ cat.get_absolute_url }}" class="list-group-item list-group-item-action {% if cat.id == category.id %}active{% endif %}">{{ cat.name }}</a>
+            {% endfor %}
+        </div>
+    </div>
+    <div class="col-lg-9">
+        <h4 class="mb-3">{{ category.name }}</h4>
+        <div class="row">
+            {% for product in products %}
+                {% include "catalog/_product_card.html" %}
+            {% empty %}
+            <p class="text-muted">Danh mục này chưa có sản phẩm nào.</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

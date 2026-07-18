@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load shop_extras %}
+
+{% block title %}Đặt hàng thành công{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-6 text-center">
+        <div class="display-1 text-success mb-3">&#10003;</div>
+        <h3>Đặt hàng thành công!</h3>
+        <p class="text-muted">Cảm ơn bạn đã mua hàng tại PTIT SHOP</p>
+
+        <div class="card text-start mt-4">
+            <div class="card-body">
+                <p><strong>Mã đơn hàng:</strong> #{{ order.order_code }}</p>
+                <p><strong>Tổng tiền:</strong> {{ order.total_amount|vnd }}đ</p>
+                <p><strong>Thanh toán:</strong> {{ order.payment_method.name }}</p>
+                <p><strong>Địa chỉ giao:</strong> {{ order.shipping_address.address }}</p>
+                <p class="mb-0"><strong>Dự kiến giao hàng:</strong> {{ order.shipping_method.estimated_days }} ngày làm việc</p>
+            </div>
+        </div>
+
+        <div class="mt-4">
+            <a href="{% url 'orders:order_tracking' %}" class="btn btn-outline-secondary">Xem đơn hàng</a>
+            <a href="{% url 'catalog:home' %}" class="btn btn-danger">Tiếp tục mua sắm</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

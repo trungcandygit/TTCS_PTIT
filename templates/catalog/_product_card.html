@@ -1,0 +1,23 @@
+{% load shop_extras %}
+<div class="col-6 col-md-4 col-lg-3 mb-4">
+    <div class="card product-card">
+        <a href="{{ product.get_absolute_url }}">
+            {% if product.image %}
+            <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}">
+            {% else %}
+            <img src="https://placehold.co/400x300?text=No+Image" class="card-img-top" alt="{{ product.name }}">
+            {% endif %}
+        </a>
+        <div class="card-body d-flex flex-column">
+            <h6 class="card-title">
+                <a href="{{ product.get_absolute_url }}" class="text-decoration-none text-dark">{{ product.name }}</a>
+            </h6>
+            <p class="product-price mb-2">{{ product.price|vnd }}đ</p>
+            <form method="post" action="{% url 'cart:cart_add' product.id %}" class="mt-auto">
+                {% csrf_token %}
+                <input type="hidden" name="quantity" value="1">
+                <button type="submit" class="btn btn-sm btn-danger w-100">Thêm vào giỏ</button>
+            </form>
+        </div>
+    </div>
+</div>
